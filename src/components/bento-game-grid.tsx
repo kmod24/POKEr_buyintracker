@@ -13,13 +13,11 @@ import { cn } from "@/lib/utils";
 const lineButtonClass =
   "min-w-[5.5rem] rounded-md border border-neutral-300 !bg-white px-4 py-2 text-sm font-medium !text-black shadow-sm hover:!bg-neutral-100";
 
-const BENTO_HEIGHT_VH = 100;
-const BENTO_MAX_HEIGHT_PX = 460;
 const BENTO_GAP_Y = "gap-y-3";
 const BENTO_GAP_X = "gap-x-0";
 const BENTO_MAX_WIDTH = "max-w-5xl";
-const BENTO_GRID_COLS = "grid-cols-[1fr_2fr]";
-const BENTO_RECTANGLE_NUDGE_LEFT = "-ml-10";
+/** Desktop only: pulls right tile toward left column; disabled on mobile stack */
+const BENTO_RECTANGLE_NUDGE_LEFT_MD = "md:-ml-10";
 const BENTO_TILE_FILL = "bg-black/80";
 
 const tileClass = cn(
@@ -104,21 +102,22 @@ export function BentoGameGrid() {
   return (
     <div
       className={cn(
-        "grid w-full grid-rows-2",
+        "grid w-full",
         BENTO_MAX_WIDTH,
-        BENTO_GRID_COLS,
         BENTO_GAP_X,
         BENTO_GAP_Y,
+        "grid-cols-1",
+        "md:grid-cols-[1fr_2fr] md:grid-rows-2",
+        "h-auto min-h-0",
+        "md:h-[min(100vh,460px)]",
       )}
-      style={{
-        height: `min(${BENTO_HEIGHT_VH}vh, ${BENTO_MAX_HEIGHT_PX}px)`,
-      }}
     >
-      <div className="col-start-1 row-start-1 flex min-h-0 min-w-0 items-center justify-center">
+      <div className="col-start-1 row-start-1 flex w-full min-h-0 min-w-0 items-center justify-center">
         <div
           className={cn(
             tileClass,
-            "flex aspect-square h-full max-h-full w-auto max-w-full flex-col",
+            "mx-auto flex w-full max-w-[min(92vw,380px)] flex-col md:mx-0 md:aspect-square md:h-full md:max-h-full md:max-w-full md:w-auto",
+            "aspect-square min-h-0",
           )}
         >
           <div className="shrink-0 px-3 pt-3 text-center">
@@ -160,11 +159,12 @@ export function BentoGameGrid() {
         </div>
       </div>
 
-      <div className="col-start-1 row-start-2 flex min-h-0 min-w-0 items-center justify-center">
+      <div className="col-start-1 row-start-2 flex w-full min-h-0 min-w-0 items-center justify-center md:row-start-2">
         <div
           className={cn(
             tileClass,
-            "flex aspect-square h-full max-h-full w-auto max-w-full flex-col",
+            "mx-auto flex w-full max-w-[min(92vw,380px)] flex-col md:mx-0 md:aspect-square md:h-full md:max-h-full md:max-w-full md:w-auto",
+            "aspect-square min-h-0",
           )}
         >
           <div className="shrink-0 px-3 pt-3 text-center">
@@ -183,9 +183,9 @@ export function BentoGameGrid() {
       <div
         className={cn(
           tileClass,
-          "col-start-2 row-span-2 row-start-1",
-          BENTO_RECTANGLE_NUDGE_LEFT,
-          "flex h-full min-h-0 flex-col",
+          "col-start-1 row-start-3 flex w-full min-h-[min(52dvh,520px)] flex-col md:col-start-2 md:row-span-2 md:row-start-1 md:min-h-0",
+          BENTO_RECTANGLE_NUDGE_LEFT_MD,
+          "h-auto md:h-full",
         )}
       >
         <PlayersBentoPanel

@@ -25,12 +25,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} min-h-dvh bg-cover bg-center bg-no-repeat bg-fixed antialiased`}
+      style={{ backgroundImage: "url(/images/pokergreen.jpg)" }}
     >
-      <body
-        className="flex min-h-dvh flex-col bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url(/images/pokergreen.jpg)" }}
-      >
+      <body className="flex min-h-dvh w-full flex-col bg-transparent">
         {children}
       </body>
     </html>
